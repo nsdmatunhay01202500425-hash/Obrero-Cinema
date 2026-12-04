@@ -66,7 +66,7 @@ public final class App {
   if(actor==null){if(!requested.isBlank()&&!requested.equals("CUSTOMER"))throw fail(400,"Only customers can register. Staff accounts are created by an Administrator.");requested="CUSTOMER";}
   else{allow(actor,"ADMINISTRATOR");if(!requested.equals("CINEMA_STAFF"))throw fail(400,"Create a Cinema Staff account only");}
   final String role=requested,hashed=BCrypt.hashpw(p,BCrypt.gensalt(12));
-  return Db.tx(c->{long id=Db.id(c,"INSERT INTO users(email,display_name,password_hash,role,status) VALUES(?,?,?,?,'ACTIVE') RETURNING user_id",e,name,hashed,role);Cinema.audit(c,actor==null?id:actor.id(),actor==null?"REGISTER":"CREATE_STAFF","users",id);return map("message",actor==null?"Account created. You can sign in.":"Staff account created.");});
+  return Db.tx(c->{Object inserted=Db.scalar(c,"INSERT INTO users(email,display_name,password_hash,role,status) VALUES(?,?,?,?,'ACTIVE') ON CONFLICT (email) DO NOTHING RETURNING user_id",e,name,hashed,role);if(inserted==null)throw fail(409,actor==null?"Account already exists. Please sign in.":"Account already exists. Use a different email.");long id=Db.number(inserted);Cinema.audit(c,actor==null?id:actor.id(),actor==null?"REGISTER":"CREATE_STAFF","users",id);return map("message",actor==null?"Account created. You can sign in.":"Staff account created.");});
  }
  static void api(HttpExchange x){
   try{
