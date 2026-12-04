@@ -11,3 +11,10 @@
 
 /* Keep the poster beside long screening lists without stretching artwork. */
 @media screen and (min-width:851px) and (min-height:600px){.movie-art{position:sticky;top:24px}.movie-art .poster{width:min(100%,calc(66.6667vh - 32px));margin-left:0}}
+
+/* Staff movie preview only: center artwork against the full details column and remove artificial letterboxing. */
+.movie-layout:has(+ .preview-actions) .movie-art{position:static;top:auto;align-self:center;margin-top:0;margin-bottom:0}
+.movie-layout:has(+ .preview-actions) .movie-art .poster{width:100%;margin:0}
+.movie-layout:has(+ .preview-actions) .movie-art .poster:has(img){display:block;height:auto;aspect-ratio:auto;min-height:0;background:transparent}
+.movie-layout:has(+ .preview-actions) .movie-art .poster img{display:block;position:static;width:100%;height:auto;object-fit:contain;object-position:center}
+@media(max-width:850px){.movie-layout:has(+ .preview-actions) .movie-art{align-self:start;margin:0 auto}}
