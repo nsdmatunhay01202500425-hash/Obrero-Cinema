@@ -1,0 +1,96 @@
+{
+  "version": "1.0.0",
+  "dbms": "PostgreSQL 17.12",
+  "checks": [
+    {
+      "test": "TC-01 Authentication, CSRF and backend role restrictions",
+      "requirement": "SEC-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-02 Customer immediate registration and staff approval",
+      "requirement": "FR-01,FR-02",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-03 Movie CRUD and deactivation",
+      "requirement": "FR-03",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-04 Overlapping screening rejected and duration preserved",
+      "requirement": "FR-04",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-05 Atomic successful checkout and idempotent retry",
+      "requirement": "FR-05,TRX-01,TRX-02",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-06 Customer ownership and role-scoped data",
+      "requirement": "SEC-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-07 Booked screening protected and least-privilege history",
+      "requirement": "FR-04,SEC-02",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-08 Single admission and admission permission",
+      "requirement": "FR-06,SEC-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-09 Late failure rolls back booking, seats and payment",
+      "requirement": "TRX-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-10 Concurrent same-seat checkout",
+      "requirement": "TRX-02",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-11 Detailed, summary, date filters and capacity exceptions",
+      "requirement": "RPT-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-12 Repeatable data mart and source reconciliation",
+      "requirement": "ADV-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-13 Logout revokes session",
+      "requirement": "SEC-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-14 Deactivation invalidates sessions",
+      "requirement": "SEC-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-15 Database invariants and booking audit records",
+      "requirement": "TRX-01,SEC-02",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    }
+  ]
+}

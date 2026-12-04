@@ -1,0 +1,6 @@
+{
+  "java": "21",
+  "frontend": "TypeScript 5.7.3 / Vite 6.4.6",
+  "jar_sha256": "876c96eee65fa305f121feaa8f7f233433d9946b4c9d03f0d9498252f840856c",
+  "compiled_frontend": true
+}

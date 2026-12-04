@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "method": "Live cloud browser interactions against Java/PostgreSQL preview",
+  "checks": [
+    {
+      "test": "Customer login and movie catalog",
+      "status": "PASS"
+    },
+    {
+      "test": "Full screening start\u2013end times",
+      "status": "PASS"
+    },
+    {
+      "test": "Selecting seats C3 and C4 gives PHP400 total",
+      "status": "PASS"
+    },
+    {
+      "test": "Server quote and simulated checkout confirmation",
+      "status": "PASS"
+    },
+    {
+      "test": "Saved ticket details show original schedule and seats",
+      "status": "PASS"
+    },
+    {
+      "test": "Staff login and movie creation through form",
+      "status": "PASS"
+    },
+    {
+      "test": "Reference lookup and single admission UI",
+      "status": "PASS"
+    },
+    {
+      "test": "Administrator filtered sales and grouped totals",
+      "status": "PASS"
+    },
+    {
+      "test": "Data-mart load reconciles two tickets and PHP400",
+      "status": "PASS"
+    },
+    {
+      "test": "Controlled rollback UI shows identical before/after record counts",
+      "status": "PASS"
+    },
+    {
+      "test": "Updated branding and upcoming/past admitted ticket tabs",
+      "status": "PASS"
+    }
+  ],
+  "not_verified": [
+    "Mobile viewport interaction",
+    "Supabase Storage upload",
+    "Public Render deployment"
+  ]
+}

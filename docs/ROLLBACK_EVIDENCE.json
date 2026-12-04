@@ -1,0 +1,22 @@
+{
+  "failure_stage": "payment insert, after booking and seat writes",
+  "before": [
+    1,
+    2,
+    1,
+    9
+  ],
+  "after": [
+    1,
+    2,
+    1,
+    9
+  ],
+  "no_partial_records": true,
+  "application_demo": {
+    "message": "Temporary record rolled back",
+    "before": 4,
+    "after": 4,
+    "verified": true
+  }
+}

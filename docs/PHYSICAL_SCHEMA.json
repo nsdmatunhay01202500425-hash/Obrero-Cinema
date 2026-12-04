@@ -1,0 +1,1024 @@
+{
+  "postgresql": "17.12",
+  "columns": [
+    {
+      "table_schema": "cinema",
+      "table_name": "admissions",
+      "column_name": "admission_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "admissions",
+      "column_name": "booking_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "admissions",
+      "column_name": "staff_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "admissions",
+      "column_name": "admitted_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "audit_logs",
+      "column_name": "audit_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "audit_logs",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "audit_logs",
+      "column_name": "action",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "audit_logs",
+      "column_name": "entity",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "audit_logs",
+      "column_name": "record_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "audit_logs",
+      "column_name": "occurred_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "booking_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "reference",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "customer_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "screening_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "operation_key",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "payload_hash",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "title_snapshot",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "starts_at_snapshot",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "ends_at_snapshot",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "unit_price_snapshot",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "quantity",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "total",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "bookings",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "title",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "genre",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "runtime_minutes",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "synopsis",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "poster",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "'space'::text",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "active",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "movies",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "payments",
+      "column_name": "payment_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "payments",
+      "column_name": "booking_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "payments",
+      "column_name": "amount",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "payments",
+      "column_name": "payment_method",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "'SIMULATED'::text",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "payments",
+      "column_name": "paid_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "screenings",
+      "column_name": "screening_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "screenings",
+      "column_name": "movie_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "screenings",
+      "column_name": "starts_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "screenings",
+      "column_name": "ends_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "screenings",
+      "column_name": "ticket_price",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "screenings",
+      "column_name": "active",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "screenings",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "seats",
+      "column_name": "seat_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "seats",
+      "column_name": "seat_label",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "sessions",
+      "column_name": "token_hash",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "sessions",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "sessions",
+      "column_name": "csrf_token",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "sessions",
+      "column_name": "expires_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "tickets",
+      "column_name": "ticket_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "tickets",
+      "column_name": "booking_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "tickets",
+      "column_name": "screening_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "tickets",
+      "column_name": "seat_id",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "users",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "users",
+      "column_name": "email",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "users",
+      "column_name": "display_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "users",
+      "column_name": "password_hash",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "users",
+      "column_name": "role",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "users",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "cinema",
+      "table_name": "users",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "dim_date",
+      "column_name": "date_key",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "dim_date",
+      "column_name": "year_number",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "dim_date",
+      "column_name": "month_number",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "dim_movie",
+      "column_name": "movie_key",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "dim_movie",
+      "column_name": "title_snapshot",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "etl_runs",
+      "column_name": "run_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "etl_runs",
+      "column_name": "actor_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "etl_runs",
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "etl_runs",
+      "column_name": "ticket_count",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "etl_runs",
+      "column_name": "sales_total",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "etl_runs",
+      "column_name": "reconciled",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "fact_ticket_sales",
+      "column_name": "source_ticket_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "fact_ticket_sales",
+      "column_name": "source_booking_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "fact_ticket_sales",
+      "column_name": "movie_key",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "fact_ticket_sales",
+      "column_name": "date_key",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "fact_ticket_sales",
+      "column_name": "amount",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_schema": "reporting",
+      "table_name": "fact_ticket_sales",
+      "column_name": "run_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    }
+  ],
+  "constraints": [
+    {
+      "schema_name": "cinema",
+      "table_name": "admissions",
+      "conname": "admissions_booking_id_fkey",
+      "definition": "FOREIGN KEY (booking_id) REFERENCES bookings(booking_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "admissions",
+      "conname": "admissions_booking_id_key",
+      "definition": "UNIQUE (booking_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "admissions",
+      "conname": "admissions_pkey",
+      "definition": "PRIMARY KEY (admission_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "admissions",
+      "conname": "admissions_staff_id_fkey",
+      "definition": "FOREIGN KEY (staff_id) REFERENCES users(user_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "audit_logs",
+      "conname": "audit_logs_pkey",
+      "definition": "PRIMARY KEY (audit_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "audit_logs",
+      "conname": "audit_logs_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_booking_id_screening_id_key",
+      "definition": "UNIQUE (booking_id, screening_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_check",
+      "definition": "CHECK ((total = ((quantity)::numeric * unit_price_snapshot)))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_customer_id_fkey",
+      "definition": "FOREIGN KEY (customer_id) REFERENCES users(user_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_customer_id_operation_key_key",
+      "definition": "UNIQUE (customer_id, operation_key)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_pkey",
+      "definition": "PRIMARY KEY (booking_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_quantity_check",
+      "definition": "CHECK (((quantity >= 1) AND (quantity <= 24)))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_reference_key",
+      "definition": "UNIQUE (reference)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_screening_id_fkey",
+      "definition": "FOREIGN KEY (screening_id) REFERENCES screenings(screening_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "bookings_unit_price_snapshot_check",
+      "definition": "CHECK ((unit_price_snapshot > (0)::numeric))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "bookings",
+      "conname": "complete_booking",
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "movies",
+      "conname": "movies_pkey",
+      "definition": "PRIMARY KEY (movie_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "movies",
+      "conname": "movies_runtime_minutes_check",
+      "definition": "CHECK (((runtime_minutes >= 1) AND (runtime_minutes <= 600)))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "payments",
+      "conname": "payments_amount_check",
+      "definition": "CHECK ((amount > (0)::numeric))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "payments",
+      "conname": "payments_booking_id_fkey",
+      "definition": "FOREIGN KEY (booking_id) REFERENCES bookings(booking_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "payments",
+      "conname": "payments_booking_id_key",
+      "definition": "UNIQUE (booking_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "payments",
+      "conname": "payments_payment_method_check",
+      "definition": "CHECK ((payment_method = 'SIMULATED'::text))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "payments",
+      "conname": "payments_pkey",
+      "definition": "PRIMARY KEY (payment_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "screenings",
+      "conname": "screenings_check",
+      "definition": "CHECK ((ends_at > starts_at))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "screenings",
+      "conname": "screenings_movie_id_fkey",
+      "definition": "FOREIGN KEY (movie_id) REFERENCES movies(movie_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "screenings",
+      "conname": "screenings_pkey",
+      "definition": "PRIMARY KEY (screening_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "screenings",
+      "conname": "screenings_ticket_price_check",
+      "definition": "CHECK (((ticket_price > (0)::numeric) AND (ticket_price <= (100000)::numeric)))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "screenings",
+      "conname": "screenings_tstzrange_excl",
+      "definition": "EXCLUDE USING gist (tstzrange(starts_at, ends_at, '[)'::text) WITH &&) WHERE (active)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "seats",
+      "conname": "seats_pkey",
+      "definition": "PRIMARY KEY (seat_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "seats",
+      "conname": "seats_seat_id_check",
+      "definition": "CHECK (((seat_id >= 1) AND (seat_id <= 24)))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "seats",
+      "conname": "seats_seat_label_key",
+      "definition": "UNIQUE (seat_label)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "sessions",
+      "conname": "sessions_pkey",
+      "definition": "PRIMARY KEY (token_hash)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "sessions",
+      "conname": "sessions_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(user_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "tickets",
+      "conname": "tickets_booking_id_screening_id_fkey",
+      "definition": "FOREIGN KEY (booking_id, screening_id) REFERENCES bookings(booking_id, screening_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "tickets",
+      "conname": "tickets_pkey",
+      "definition": "PRIMARY KEY (ticket_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "tickets",
+      "conname": "tickets_screening_id_seat_id_key",
+      "definition": "UNIQUE (screening_id, seat_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "tickets",
+      "conname": "tickets_seat_id_fkey",
+      "definition": "FOREIGN KEY (seat_id) REFERENCES seats(seat_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "users",
+      "conname": "users_email_check",
+      "definition": "CHECK ((email = lower(email)))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "users",
+      "conname": "users_email_key",
+      "definition": "UNIQUE (email)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "users",
+      "conname": "users_pkey",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "users",
+      "conname": "users_role_check",
+      "definition": "CHECK ((role = ANY (ARRAY['CUSTOMER'::text, 'CINEMA_STAFF'::text, 'ADMINISTRATOR'::text])))"
+    },
+    {
+      "schema_name": "cinema",
+      "table_name": "users",
+      "conname": "users_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['ACTIVE'::text, 'PENDING'::text, 'INACTIVE'::text, 'REJECTED'::text])))"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "dim_date",
+      "conname": "dim_date_month_number_check",
+      "definition": "CHECK (((month_number >= 1) AND (month_number <= 12)))"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "dim_date",
+      "conname": "dim_date_pkey",
+      "definition": "PRIMARY KEY (date_key)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "dim_movie",
+      "conname": "dim_movie_pkey",
+      "definition": "PRIMARY KEY (movie_key)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "dim_movie",
+      "conname": "dim_movie_title_snapshot_key",
+      "definition": "UNIQUE (title_snapshot)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "etl_runs",
+      "conname": "etl_runs_actor_id_fkey",
+      "definition": "FOREIGN KEY (actor_id) REFERENCES users(user_id)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "etl_runs",
+      "conname": "etl_runs_pkey",
+      "definition": "PRIMARY KEY (run_id)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "fact_ticket_sales",
+      "conname": "fact_ticket_sales_date_key_fkey",
+      "definition": "FOREIGN KEY (date_key) REFERENCES reporting.dim_date(date_key)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "fact_ticket_sales",
+      "conname": "fact_ticket_sales_movie_key_fkey",
+      "definition": "FOREIGN KEY (movie_key) REFERENCES reporting.dim_movie(movie_key)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "fact_ticket_sales",
+      "conname": "fact_ticket_sales_pkey",
+      "definition": "PRIMARY KEY (source_ticket_id)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "fact_ticket_sales",
+      "conname": "fact_ticket_sales_run_id_fkey",
+      "definition": "FOREIGN KEY (run_id) REFERENCES reporting.etl_runs(run_id)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "fact_ticket_sales",
+      "conname": "fact_ticket_sales_source_booking_id_fkey",
+      "definition": "FOREIGN KEY (source_booking_id) REFERENCES bookings(booking_id)"
+    },
+    {
+      "schema_name": "reporting",
+      "table_name": "fact_ticket_sales",
+      "conname": "fact_ticket_sales_source_ticket_id_fkey",
+      "definition": "FOREIGN KEY (source_ticket_id) REFERENCES tickets(ticket_id)"
+    }
+  ]
+}

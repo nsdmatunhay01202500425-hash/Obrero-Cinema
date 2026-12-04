@@ -1,0 +1,9 @@
+{
+  "two_independent_customer_sessions": true,
+  "same_seat": 17,
+  "results": [
+    "REJECTED",
+    "COMMITTED"
+  ],
+  "final_seat_allocations": 1
+}
