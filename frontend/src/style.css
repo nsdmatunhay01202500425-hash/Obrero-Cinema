@@ -10,3 +10,17 @@
 .account-toolbar{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:16px 20px;margin-bottom:20px}.account-search{flex:1 1 240px;min-width:180px;max-width:350px}.account-filter-group,.account-sort-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.account-filters,.account-direction{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.account-toolbar button{padding:8px 10px;font-size:13px;white-space:nowrap}.account-toolbar select{width:auto;min-width:95px;padding:8px 10px;font-size:13px}.account-direction button{min-width:34px}.account-count{font-size:13px;margin:0 0 12px}.account-toolbar .primary{background:var(--gold);color:#151a24}@media(max-width:650px){.account-toolbar{align-items:stretch;gap:12px;padding:14px}.account-search{flex-basis:100%;max-width:none;min-width:0}.account-filter-group,.account-sort-group{flex:1 1 100%}}
 
 /* Customer movie details and staff preview share the same top-anchored 360 × 540 poster frame. On narrow screens it scales proportionally. */
+
+/* Match the poster and movie-information heights on desktop; keep all showtimes reachable. */
+@media screen and (min-width:851px){
+.movie-layout>.movie-info{height:540px;min-height:0;display:flex;flex-direction:column}
+.movie-layout>.movie-info>h1,.movie-layout>.movie-info>.actions{flex:0 0 auto}
+.movie-layout>.movie-info>p{flex:0 1 auto;min-height:0;max-height:96px;overflow:auto;overflow-wrap:anywhere;margin:8px 0;font-size:14px;line-height:1.45}
+.movie-layout>.movie-info>.panel{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;margin-top:12px;margin-bottom:0;padding:16px}
+.movie-layout>.movie-info>.panel>h2{font-size:21px;margin-bottom:6px}
+.movie-layout>.movie-info>.panel>p{font-size:14px;margin:0 0 6px}
+.movie-layout>.movie-info>.panel .date-strip{margin:6px 0}
+.movie-layout>.movie-info>.panel .screening-card{padding:12px;margin-top:10px}
+.movie-layout>.movie-info>.panel .screening-card h2{font-size:20px;margin:4px 0 8px}
+.movie-layout>.movie-info>.panel .screening-card .wide{margin-top:8px;padding:9px 12px}
+}
