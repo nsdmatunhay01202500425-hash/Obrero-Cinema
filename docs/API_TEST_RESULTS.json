@@ -9,7 +9,7 @@
       "actual": "All assertions passed"
     },
     {
-      "test": "TC-02 Customer immediate registration and staff approval",
+      "test": "TC-02 Customer registration and Administrator-only staff creation",
       "requirement": "FR-01,FR-02",
       "status": "PASS",
       "actual": "All assertions passed"
@@ -71,6 +71,12 @@
     {
       "test": "TC-12 Repeatable data mart and source reconciliation",
       "requirement": "ADV-01",
+      "status": "PASS",
+      "actual": "All assertions passed"
+    },
+    {
+      "test": "TC-16 Monthly revenue, empty months and restricted access",
+      "requirement": "RPT-02,SEC-01",
       "status": "PASS",
       "actual": "All assertions passed"
     },

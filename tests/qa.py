@@ -55,8 +55,8 @@ try:
  check('TC-01 Authentication, CSRF and backend role restrictions','SEC-01',auth)
  def reg():
   c,email=register();c.login(email);assert c.state()['user']['role']=='CUSTOMER'
-  pending,email=register('CINEMA_STAFF');pending.call('/login',{'email':email,'password':pw},403);u=next(u for u in admin.state()['users'] if u['email']==email);admin.call('/users',{'user_id':u['user_id'],'action':'approve'});pending.login(email);assert pending.state()['user']['role']=='CINEMA_STAFF'
- check('TC-02 Customer immediate registration and staff approval','FR-01,FR-02',reg)
+  email='staff-'+key()+'@example.test';payload={'email':email,'display_name':'Admin-created Staff','password':pw,'role':'CINEMA_STAFF'};Client().call('/register',payload,400);customer.call('/staff',payload,403);staff.call('/staff',payload,403);admin.call('/staff',payload);created=Client().login(email);assert created.state()['user']['role']=='CINEMA_STAFF';admin.call('/staff',payload,409);assert owner.execute("SELECT count(*) FROM cinema.audit_logs WHERE action='CREATE_STAFF'").fetchone()[0]==1
+ check('TC-02 Customer registration and Administrator-only staff creation','FR-01,FR-02',reg)
  def crud():
   j={'title':'CRUD '+key(),'genre':'Drama','runtime_minutes':90,'synopsis':'Synthetic movie','poster':'letter','active':True};mid=staff.call('/movies',j)['movie_id'];j.update(movie_id=mid,title=j['title']+' edited',active=False);staff.call('/movies',j);assert not next(x for x in staff.state()['movies'] if x['movie_id']==mid)['active'];assert all(x['movie_id']!=mid for x in customer.state()['movies']);staff.call('/movies',{**j,'movie_id':mid,'runtime_minutes':0},400)
  check('TC-03 Movie CRUD and deactivation','FR-03',crud)
@@ -110,6 +110,12 @@ try:
  def mart():
   r=admin.call('/etl',{});r2=admin.call('/etl',{});assert r['tickets']==r2['tickets'];assert r['sales']==r2['sales'];assert owner.execute('SELECT count(*) FROM reporting.fact_ticket_sales').fetchone()[0]==r['tickets'];assert owner.execute('SELECT count(*) FROM reporting.etl_runs WHERE NOT reconciled').fetchone()[0]==0
  check('TC-12 Repeatable data mart and source reconciliation','ADV-01',mart)
+ def monthly():
+  now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)));url=f'/sales-summary?year={now.year}&month={now.month}'
+  staff.call(url,expected=403);customer.call(url,expected=403);r=admin.call(url);source=owner.execute("SELECT coalesce(sum(total),0),coalesce(sum(quantity),0),count(*) FROM cinema.bookings WHERE extract(year from created_at AT TIME ZONE 'Asia/Manila')=%s AND extract(month from created_at AT TIME ZONE 'Asia/Manila')=%s",(now.year,now.month)).fetchone();assert sum(x['revenue'] for x in r['daily'])==source[0];assert sum(x['tickets'] for x in r['daily'])==source[1];assert sum(x['bookings'] for x in r['daily'])==source[2]
+  assert admin.call('/sales-summary?year=2000&month=1')['daily']==[];admin.call('/sales-summary?year=2026&month=13',expected=400);admin.call('/sales-summary?year=abc&month=1',expected=400)
+ check('TC-16 Monthly revenue, empty months and restricted access','RPT-02,SEC-01',monthly)
+
  def logout():
   c,email=register();c.login(email);c.call('/logout',{});c.call('/state',expected=401)
  check('TC-13 Logout revokes session','SEC-01',logout)

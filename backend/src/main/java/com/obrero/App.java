@@ -55,7 +55,7 @@ public final class App {
    String supplied=j.has("password")&&!j.get("password").isJsonNull()?j.get("password").getAsString():"";
    boolean ok=supplied.getBytes(StandardCharsets.UTF_8).length<=72&&BCrypt.checkpw(supplied,stored);
    if(!ok||rs.isEmpty())throw fail(401,"Email or password is incorrect");var r=rs.getFirst();
-   if(!r.get("status").equals("ACTIVE"))throw fail(403,"Staff registration is pending approval or the account is inactive");
+   if(!r.get("status").equals("ACTIVE"))throw fail(403,"This account is inactive. Contact the Administrator.");
    String t=token(),csrf=token();Db.exec(c,"INSERT INTO sessions(token_hash,user_id,csrf_token,expires_at) VALUES(?,?,?,now()+interval '8 hours')",hash(t),r.get("user_id"),csrf);sessionCookie(x,t,28800);
    return map("csrf",csrf,"message","Signed in");
   }
@@ -63,9 +63,10 @@ public final class App {
  static final String DUMMY_HASH=BCrypt.hashpw("not-an-account-password",BCrypt.gensalt(12));
  static Object register(JsonObject j,User actor)throws Exception{
   String e=email(j),p=password(j),name=needed(j,"display_name"),requested=text(j,"role");
-  if(requested.isBlank())requested="CUSTOMER";if(!Set.of("CUSTOMER","CINEMA_STAFF").contains(requested))throw fail(400,"Public registration supports Customer or Cinema Staff only");
+  if(actor==null){if(!requested.isBlank()&&!requested.equals("CUSTOMER"))throw fail(400,"Only customers can register. Staff accounts are created by an Administrator.");requested="CUSTOMER";}
+  else{allow(actor,"ADMINISTRATOR");if(!requested.equals("CINEMA_STAFF"))throw fail(400,"Create a Cinema Staff account only");}
   final String role=requested,hashed=BCrypt.hashpw(p,BCrypt.gensalt(12));
-  return Db.tx(c->{long id=Db.id(c,"INSERT INTO users(email,display_name,password_hash,role,status) VALUES(?,?,?,?,?) RETURNING user_id",e,name,hashed,role,role.equals("CUSTOMER")?"ACTIVE":"PENDING");Cinema.audit(c,id,"REGISTER","users",id);return map("message",role.equals("CUSTOMER")?"Account created. You can sign in.":"Application submitted for Administrator approval.");});
+  return Db.tx(c->{long id=Db.id(c,"INSERT INTO users(email,display_name,password_hash,role,status) VALUES(?,?,?,?,'ACTIVE') RETURNING user_id",e,name,hashed,role);Cinema.audit(c,actor==null?id:actor.id(),actor==null?"REGISTER":"CREATE_STAFF","users",id);return map("message",actor==null?"Account created. You can sign in.":"Staff account created.");});
  }
  static void api(HttpExchange x){
   try{
@@ -80,6 +81,7 @@ public final class App {
    if(method.equals("GET"))out=switch(path){
     case "/api/me"->{try(Connection c=Db.open()){yield map("user",u,"csrf",Db.scalar(c,"SELECT csrf_token FROM sessions WHERE token_hash=?",hash(cookie(x))));}}
     case "/api/state"->Cinema.state(u);
+    case "/api/sales-summary"->Cinema.salesSummary(u,x.getRequestURI().getRawQuery());
     case "/api/reports"->Cinema.reports(u,x.getRequestURI().getRawQuery());
     default->{if(path.matches("/api/screenings/\\d+"))yield Cinema.availability(u,Long.parseLong(path.substring(path.lastIndexOf('/')+1)));throw fail(404,"Route not found");}
    };
@@ -92,6 +94,7 @@ public final class App {
     case "/api/bookings"->Cinema.book(u,j);
     case "/api/verify"->Cinema.verify(u,j);
     case "/api/admit"->Cinema.admit(u,j);
+    case "/api/staff"->register(j,u);
     case "/api/users"->Cinema.users(u,j);
     case "/api/etl"->Cinema.etl(u);
     case "/api/demo/rollback"->Cinema.rollback(u);

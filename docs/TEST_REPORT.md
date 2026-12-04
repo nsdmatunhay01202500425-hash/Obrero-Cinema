@@ -46,3 +46,14 @@ These browser observations came from an actual preview backed by Java/PostgreSQL
 - No claim of a deployed public website, load-tested production service, real payment processing or complete academic submission formatting is made.
 
 Final frontend verification also passed for the generated Obrero Cinema logo and Upcoming/Past ticket-history tabs.
+
+## Revision 1.1 verification
+
+- Java 21 compilation and strict TypeScript production build passed.
+- All 16 real PostgreSQL/HTTP grouped checks passed, including Administrator-only staff creation, blocked public staff registration, monthly source reconciliation, invalid filters and report permissions.
+- Browser review confirmed customer movie layout, switching screening dates, the revised login without staff signup, Administrator account controls, PHT Booking Time, monthly chart and empty-month state, full movie preview, retained editing values, and Cancel returning to an unchanged catalog.
+- The user previously verified the 1.0 Render/Supabase deployment and live poster uploads. Revision 1.1 Storage confirmation/cleanup still needs an authenticated live-cloud check; no production credentials are embedded or used in the test fixture.
+- UI staff-account creation was inspected; the actual permission/audit/creation behavior was verified by HTTP/DB tests.
+- Physical mobile viewport and real cloud upload failure recovery were not tested.
+
+Report renderer tests with 18 synthetic movies passed Top 5 + Others, full monthly totals, single-movie filtering, table pagination/search, empty months and stable colors (`cd frontend && node tests/summary.cjs`). The rebuilt distributable JAR also passed all 16 integration checks.

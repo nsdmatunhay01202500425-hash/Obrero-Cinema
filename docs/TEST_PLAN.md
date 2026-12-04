@@ -1,4 +1,4 @@
-# Formal test plan — version 1.0.0
+# Formal test plan — version 1.1.0
 
 Environment: Java 21, TypeScript 5.7.3/Vite 6.4.6, real PostgreSQL 17.12. All data is synthetic. Test executor: automated QA runner, reviewed by the developer. Formal results are generated only after this plan is in place; earlier debugging runs are development checks.
 
@@ -9,7 +9,7 @@ Accounts: admin@example.test (Administrator), staff@example.test (Cinema Staff),
 | Test | Requirement | Preconditions and steps | Expected result |
 |---|---|---|---|
 | TC-01 | SEC-01 | Try missing session, wrong password, missing CSRF and forbidden endpoints for each role. Request public Administrator registration. | Requests rejected; no elevation or unauthorized mutation. |
-| TC-02 | FR-01/02 | Register customer and log in. Register staff, attempt login, approve as Administrator, retry login. | Immediate customer access; staff blocked until approved. |
+| TC-02 | FR-01/02 | Register customer and log in. Attempt public staff registration and staff creation as customer/staff, then create staff as Administrator and sign in. | Immediate customer access; public staff registration rejected; only Administrator-created staff can sign in. |
 | TC-03 | FR-03 | Create, edit, retrieve and deactivate synthetic movie; submit invalid runtime. | Exactly one updated record; hidden from customers after deactivation; invalid runtime rejected. |
 | TC-04 | FR-04 | Submit duplicate active screening time; compare seed screening start/end. | Overlap rejected; 90-minute movie has exact 90-minute interval. |
 | TC-05 | FR-05,TRX-01/02 | Book seats C3/C4 at PHP200, retry same operation, reuse key with changed seat. Inspect tickets/payment. | One booking, two tickets, one PHP400 payment; conflicting retry rejected. |
@@ -25,3 +25,7 @@ Accounts: admin@example.test (Administrator), staff@example.test (Cinema Staff),
 | TC-15 | TRX-01,SEC-02 | Compare all booking quantities/totals with allocations/payments and count checkout audits. | No mismatches or duplicate seat allocations; every booking has one audit. |
 
 Evidence: `API_TEST_RESULTS.json`, `ROLLBACK_EVIDENCE.json`, `CONCURRENCY_EVIDENCE.json`, and actual PostgreSQL catalog export `PHYSICAL_SCHEMA.json`. Exceptions/defects and retests are documented in TEST_REPORT.md. Live browser tests, remote Docker/Render deployment and Supabase Storage must be reported separately; API results alone are not browser evidence.
+
+| TC-16 | RPT-02,SEC-01 | Compare selected-month daily revenue/tickets/bookings with SQL; request empty month, invalid month/year, and the endpoint as customer/staff. | Exact source totals; empty rows for no sales; invalid filters and forbidden roles rejected. |
+
+Browser revision checks: movie date selection; local full-page preview, Back to edit and Cancel; unchanged catalog after cancel; PHT booking-time labels; monthly chart and empty-month message; staff application link absent.

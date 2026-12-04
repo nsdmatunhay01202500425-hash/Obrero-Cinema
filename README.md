@@ -70,3 +70,13 @@ No deployment passwords are supplied in the source. The internal preview harness
 Customer: choose movie and screening, select seats, review and confirm simulated payment, view ticket. Staff: look up its reference and record admission once. Administrator: review reports, load/reconcile the data mart twice, show audit records and the controlled rollback demonstration. Show rejected customer access to staff endpoints and the automated same-seat concurrency evidence.
 
 See docs/REQUIREMENTS.md, TEST_PLAN.md, TEST_REPORT.md and DATABASE_DESIGN.md for academic design, permissions, evidence and limitations. The project is a classroom simulation, not a production cinema or real payment processor.
+
+## Updating the deployed application (1.1)
+
+Pull the latest main branch; Render rebuilds from source when Auto-Deploy is On Commit. Existing database rows and environment variables are retained. This release needs no schema reset or database migration. Do not rerun schema.sql on the live database.
+
+Only customers can self-register. Administrators create staff through Accounts → Create staff account, using an initial password delivered privately to that staff member. Existing staff accounts remain valid. The old staff application/approval workflow is removed.
+
+Movie forms now open Preview before saving. Choose Confirm & Save to upload the selected poster and write the movie. Cancel uploads nothing. If an upload succeeds but the database save fails, Java attempts to remove that new Storage object; a failed cleanup is logged for manual follow-up. Existing posters are retained when cancelling edits.
+
+Reports → Sales Summary has configurable year/month controls, daily revenue, Top 5 + Others, a searchable movie filter and a paginated movie table. Totals use recorded booking prices and Asia/Manila dates. Detailed CSV now labels created_at as Booking Time (PHT) without changing the database field.
