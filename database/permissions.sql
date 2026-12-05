@@ -7,3 +7,10 @@ REVOKE UPDATE ON cinema.bookings,cinema.tickets,cinema.payments,cinema.admission
 REVOKE INSERT,UPDATE ON cinema.seats FROM cinema_app;
 REVOKE ALL ON SCHEMA cinema,reporting FROM anon,authenticated;
 REVOKE ALL ON ALL TABLES IN SCHEMA cinema,reporting FROM anon,authenticated;
+
+-- Remove unnecessary UPDATE privileges
+REVOKE UPDATE ON
+    cinema.sessions,
+    reporting.dim_date,
+    reporting.dim_movie
+FROM cinema_app;
