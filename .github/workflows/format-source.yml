@@ -1,0 +1,40 @@
+name: One-time source formatting
+on:
+  push:
+    branches: [format-source]
+    paths: ['.github/workflows/format-source.yml']
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Format source files
+        run: |
+          npm install --prefix "$RUNNER_TEMP/format-tools" --no-audit --no-fund --save-exact prettier@3.6.2 prettier-plugin-java@2.7.4
+          FORMAT="$RUNNER_TEMP/format-tools/node_modules/.bin/prettier"
+          PLUGIN=$(cd "$RUNNER_TEMP/format-tools" && node -p "require.resolve('prettier-plugin-java')")
+          "$FORMAT" --no-config --no-editorconfig --plugin "$PLUGIN" --tab-width 4 --print-width 100 --end-of-line lf --write 'backend/src/**/*.java'
+          "$FORMAT" --no-config --no-editorconfig --tab-width 2 --print-width 100 --single-quote --embedded-language-formatting off --html-whitespace-sensitivity strict --end-of-line lf --write frontend/src/main.ts frontend/src/style.css frontend/index.html frontend/vite.config.ts frontend/tests/accounts.cjs frontend/tests/summary.cjs
+          git diff --check
+      - name: Build frontend
+        working-directory: frontend
+        run: npm ci && npm run build
+      - name: Build backend
+        working-directory: backend
+        run: mvn -B package
+      - name: Commit formatted source
+        run: |
+          git add backend/src frontend/src frontend/index.html frontend/vite.config.ts frontend/tests/accounts.cjs frontend/tests/summary.cjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || (git commit -m "Format Java and frontend source" && git push origin HEAD:format-source)
