@@ -685,6 +685,38 @@ footer {
     color: black;
   }
 }
+@media print {
+  :root:has(> body > .modal-backdrop > .modal > .ticket) {
+    background: white;
+  }
+  body:has(> .modal-backdrop > .modal > .ticket) > :not(.modal-backdrop) {
+    display: none !important;
+  }
+  .modal-backdrop:has(> .modal > .ticket) {
+    display: block;
+    padding: 0;
+  }
+  .modal-backdrop:has(> .modal > .ticket) > .modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: none;
+    margin: 0 auto;
+    padding: 0;
+    overflow: visible;
+    background: white;
+    color: black;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .modal:has(> .ticket) > .actions {
+    display: none !important;
+  }
+  .modal > .ticket {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow-wrap: anywhere;
+  }
+}
 /* Movie page and draft preview retain the application's original controls. */
 .movie-back {
   margin-bottom: 24px;
